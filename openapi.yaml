@@ -1,0 +1,169 @@
+openapi: 3.0.3
+info:
+  title: Aviation Edge NOTAM API
+  version: "2.0.0"
+  description: |
+    Global current and historical NOTAM (Notice to Air Missions) data for
+    airports and flight information regions (FIRs).
+
+    An active Aviation Edge subscription and API key are required.
+    Example records are synthetic and are not usable operational notices.
+  contact:
+    name: Aviation Edge
+    url: https://aviation-edge.com/contact/
+  termsOfService: https://aviation-edge.com/api-terms-of-service/
+servers:
+  - url: https://aviation-edge.com/v2/public
+externalDocs:
+  description: NOTAM API product information and access
+  url: https://aviation-edge.com/notam-api/
+tags:
+  - name: NOTAM API
+security:
+  - ApiKeyAuth: []
+paths:
+  /notams:
+    get:
+      operationId: getNotams
+      tags:
+        - NOTAM API
+      summary: Retrieve airport or FIR NOTAMs
+      description: |
+        Retrieve active or historical NOTAMs using exactly one location
+        selector and one code: icao, iata, or location. The optional date
+        filters apply to the NOTAM validity period in YYYY-MM-DD format.
+        Historical data dates back to 2024. There is no maximum date range
+        per request or pagination limit.
+
+        Example airport request:
+        `https://aviation-edge.com/v2/public/notams?key=API_KEY&icao=LFPO`
+
+        Example historical FIR request:
+        `https://aviation-edge.com/v2/public/notams?key=API_KEY&location=LFFF&date_from=2025-01-01&date_to=2025-01-31`
+      parameters:
+        - name: icao
+          in: query
+          required: false
+          description: ICAO airport code. Use as the sole location selector.
+          schema:
+            type: string
+          example: LFPO
+        - name: iata
+          in: query
+          required: false
+          description: IATA airport code. Use as the sole location selector.
+          schema:
+            type: string
+          example: ORY
+        - name: location
+          in: query
+          required: false
+          description: |
+            Universal airport or FIR location code. Accepts ICAO airport
+            codes, IATA airport codes and FIR location codes. Other
+            non-airport locations are not supported. Use as the sole selector.
+          schema:
+            type: string
+          examples:
+            icaoAirport:
+              summary: ICAO airport code
+              value: LFPO
+            iataAirport:
+              summary: IATA airport code
+              value: ORY
+            fir:
+              summary: FIR location code
+              value: LFFF
+        - name: date_from
+          in: query
+          required: false
+          description: Start date for the NOTAM validity period (YYYY-MM-DD).
+          schema:
+            type: string
+            format: date
+          example: "2025-01-01"
+        - name: date_to
+          in: query
+          required: false
+          description: End date for the NOTAM validity period (YYYY-MM-DD).
+          schema:
+            type: string
+            format: date
+          example: "2025-01-31"
+      responses:
+        "200":
+          description: Matching NOTAM records or a no-record response.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - type: array
+                    items:
+                      $ref: "#/components/schemas/Notam"
+                  - $ref: "#/components/schemas/NoRecordFound"
+              examples:
+                syntheticRecords:
+                  summary: Synthetic record (not an actual NOTAM)
+                  value:
+                    - location: xxxx
+                      number: a0000/26
+                      class: international
+                      startdateutc: "2026-01-15t09:00:00"
+                      enddateutc: "2026-01-15t11:00:00"
+                      condition: "a0000/26 notamn q) xxxx/qxxxx/iv/bo/a /000/999/0000n00000e000 a) xxxx b) 2601150900 c) 2601151100 e) synthetic example only, not an operational notice."
+                noRecords:
+                  summary: No matching records
+                  value:
+                    error: No Record Found
+                    success: false
+        default:
+          description: Unexpected HTTP response. Check the request and subscription status or contact support.
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: query
+      name: key
+      description: Your required Aviation Edge subscription API key. Configure it privately; never publish credentials.
+  schemas:
+    Notam:
+      type: object
+      properties:
+        location:
+          type: string
+          description: ICAO airport code or FIR location code.
+          example: xxxx
+        number:
+          type: string
+          description: NOTAM reference number.
+          example: a0000/26
+        class:
+          type: string
+          description: NOTAM classification.
+          example: international
+        startdateutc:
+          type: string
+          description: Start of the NOTAM validity period, in UTC. The value may omit an explicit timezone suffix.
+          example: "2026-01-15t09:00:00"
+        enddateutc:
+          type: string
+          description: End of the NOTAM validity period, in UTC. The value may omit an explicit timezone suffix.
+          example: "2026-01-15t11:00:00"
+        condition:
+          type: string
+          description: Full NOTAM text with line breaks replaced by spaces to preserve separation between fields and words.
+          example: "a0000/26 notamn q) xxxx/qxxxx/iv/bo/a /000/999/0000n00000e000 a) xxxx b) 2601150900 c) 2601151100 e) synthetic example only, not an operational notice."
+    NoRecordFound:
+      type: object
+      required:
+        - error
+        - success
+      properties:
+        error:
+          type: string
+          enum:
+            - No Record Found
+        success:
+          type: boolean
+          enum:
+            - false

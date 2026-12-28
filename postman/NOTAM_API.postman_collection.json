@@ -1,0 +1,249 @@
+{
+  "info": {
+    "name": "Aviation Edge NOTAM API",
+    "description": "Current and historical airport and FIR NOTAM requests. An active subscription is required. Set API_KEY privately in your local environment; overwrite the placeholder and never share populated exports. All request examples require your own subscription key. A successful response is an array or a no-record object with HTTP 200. No actual data or working credentials are included.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "API_KEY",
+      "value": "API_KEY",
+      "type": "string",
+      "description": "Set privately to your own subscription key."
+    }
+  ],
+  "item": [
+    {
+      "name": "Current airport NOTAMs (ICAO)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://aviation-edge.com/v2/public/notams?key={{API_KEY}}&icao=LFPO",
+          "protocol": "https",
+          "host": [
+            "aviation-edge",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "public",
+            "notams"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{API_KEY}}"
+            },
+            {
+              "key": "icao",
+              "value": "LFPO"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Current airport NOTAMs (IATA)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://aviation-edge.com/v2/public/notams?key={{API_KEY}}&iata=ORY",
+          "protocol": "https",
+          "host": [
+            "aviation-edge",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "public",
+            "notams"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{API_KEY}}"
+            },
+            {
+              "key": "iata",
+              "value": "ORY"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Current airport NOTAMs (universal location)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://aviation-edge.com/v2/public/notams?key={{API_KEY}}&location=LFPO",
+          "protocol": "https",
+          "host": [
+            "aviation-edge",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "public",
+            "notams"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{API_KEY}}"
+            },
+            {
+              "key": "location",
+              "value": "LFPO"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Current FIR NOTAMs",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://aviation-edge.com/v2/public/notams?key={{API_KEY}}&location=LFFF",
+          "protocol": "https",
+          "host": [
+            "aviation-edge",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "public",
+            "notams"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{API_KEY}}"
+            },
+            {
+              "key": "location",
+              "value": "LFFF"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Historical airport NOTAMs",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://aviation-edge.com/v2/public/notams?key={{API_KEY}}&icao=LFPO&date_from=2025-01-01&date_to=2025-01-31",
+          "protocol": "https",
+          "host": [
+            "aviation-edge",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "public",
+            "notams"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{API_KEY}}"
+            },
+            {
+              "key": "icao",
+              "value": "LFPO"
+            },
+            {
+              "key": "date_from",
+              "value": "2025-01-01"
+            },
+            {
+              "key": "date_to",
+              "value": "2025-01-31"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Historical FIR NOTAMs",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://aviation-edge.com/v2/public/notams?key={{API_KEY}}&location=LFFF&date_from=2025-01-01&date_to=2025-01-31",
+          "protocol": "https",
+          "host": [
+            "aviation-edge",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "public",
+            "notams"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{API_KEY}}"
+            },
+            {
+              "key": "location",
+              "value": "LFFF"
+            },
+            {
+              "key": "date_from",
+              "value": "2025-01-01"
+            },
+            {
+              "key": "date_to",
+              "value": "2025-01-31"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
